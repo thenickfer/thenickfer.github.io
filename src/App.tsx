@@ -6,6 +6,7 @@ import { HomePage } from './pages/HomePage'
 import { LinksPage } from './pages/LinksPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
+const CurrentWorkPage = lazy(() => import('./pages/CurrentWorkPage'))
 const CreatureFieldDemo = lazy(() => import('./pages/CreatureFieldDemo'))
 const AsciiBackgroundDemo = lazy(() => import('./pages/AsciiBackgroundDemo'))
 
@@ -54,6 +55,22 @@ function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/links" element={<LinksPage />} />
+      <Route
+        path="/current-work"
+        element={
+          <Suspense fallback={<PixelLoader variant="page" label="Loading updates" />}>
+            <CurrentWorkPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/current-work/:slug"
+        element={
+          <Suspense fallback={<PixelLoader variant="page" label="Loading updates" />}>
+            <CurrentWorkPage />
+          </Suspense>
+        }
+      />
       <Route path="/about" element={<NotFoundPage />} />
       <Route path="/research" element={<NotFoundPage />} />
       <Route path="/projects" element={<NotFoundPage />} />

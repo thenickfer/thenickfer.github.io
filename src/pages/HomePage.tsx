@@ -52,9 +52,13 @@ function HomePage() {
                 Computer Science undergraduate at PUCRS.
               </p>
               <div className="motion-enter motion-enter-delay-2 mt-6 flex flex-wrap gap-3 sm:mt-8">
-                <a className="action-primary rounded-md bg-accent px-5 py-3 font-medium text-ink transition-transform duration-100 active:scale-[0.97]" href="#work">
+                <Link
+                  className="action-primary rounded-md bg-accent px-5 py-3 font-medium text-ink transition-transform duration-100 active:scale-[0.97]"
+                  to="/current-work"
+                  data-testid="hero-current-work-cta"
+                >
                   Current work
-                </a>
+                </Link>
                 <Link
                   className="action-secondary inline-flex min-h-11 items-center gap-2 rounded-md border border-text-primary/30 px-5 py-3 font-medium text-text-primary transition-colors duration-100"
                   to="/links"

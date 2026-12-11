@@ -1,13 +1,19 @@
 import { StarMark } from './StarMark'
 import { useEffect, useState } from 'react'
 import { useLenis } from 'lenis/react'
+import { Link } from 'react-router-dom'
 
-const navigation = [
+type NavItem =
+  | { label: string; href: string; target: string; to?: undefined }
+  | { label: string; to: string; href?: undefined; target?: undefined }
+
+const navigation: readonly NavItem[] = [
   { label: 'Home', href: '#/', target: 'home' },
   { label: 'About', href: '#profile', target: 'profile' },
   { label: 'Research', href: '#research', target: 'research' },
   { label: 'Education', href: '#education', target: 'education' },
   { label: 'Experience', href: '#work', target: 'work' },
+  { label: 'Current Work', to: '/current-work' },
   { label: 'Contact', href: '#contact', target: 'contact' },
 ]
 
@@ -25,7 +31,7 @@ export function SiteNav() {
 
   useEffect(() => {
     const sections = navigation
-      .map((item) => document.getElementById(item.target))
+      .map((item) => (item.target ? document.getElementById(item.target) : null))
       .filter((section): section is HTMLElement => section !== null)
 
     if (sections.length === 0) return
@@ -48,9 +54,9 @@ export function SiteNav() {
     return () => observer.disconnect()
   }, [])
 
-  const handleNavigation = (event: React.MouseEvent<HTMLAnchorElement>, item: typeof navigation[number]) => {
+  const handleNavigation = (event: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     event.preventDefault()
-    const target = document.getElementById(item.target)
+    const target = document.getElementById(targetId)
     if (!target) return
 
     if (lenis) {
@@ -62,17 +68,33 @@ export function SiteNav() {
     setMenuOpen(false)
   }
 
-  const navigationLink = (item: typeof navigation[number]) => (
-    <a
-      key={item.label}
-      className={`site-nav-link font-mono text-xs uppercase tracking-[0.14em] ${activeSection === item.target ? 'site-nav-link-active' : ''}`}
-      href={item.href}
-      aria-current={activeSection === item.target ? 'location' : undefined}
-      onClick={(event) => handleNavigation(event, item)}
-    >
-      {item.label}
-    </a>
-  )
+  const navigationLink = (item: NavItem) => {
+    if (item.to !== undefined) {
+      return (
+        <Link
+          key={item.label}
+          className="site-nav-link font-mono text-xs uppercase tracking-[0.14em]"
+          to={item.to}
+          onClick={() => setMenuOpen(false)}
+        >
+          {item.label}
+        </Link>
+      )
+    }
+
+    const targetId = item.target
+    return (
+      <a
+        key={item.label}
+        className={`site-nav-link font-mono text-xs uppercase tracking-[0.14em] ${activeSection === targetId ? 'site-nav-link-active' : ''}`}
+        href={item.href}
+        aria-current={activeSection === targetId ? 'location' : undefined}
+        onClick={(event) => handleNavigation(event, targetId)}
+      >
+        {item.label}
+      </a>
+    )
+  }
 
   return (
     <nav aria-label="Primary navigation" className="site-nav content-wrap">
